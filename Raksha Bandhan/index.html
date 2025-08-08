@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Raksha Bandhan, Sis!</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: linear-gradient(-45deg, #fceabb, #f8b500, #f76b1c, #f9d423);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        overflow-x: hidden;
+        color: white;
+        text-align: center;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        min-height: 100vh;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 3rem;
+        text-shadow: 2px 2px 4px #ff8c00;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #ffd700;
+        }
+        to {
+          text-shadow: 0 0 20px #ff4500, 0 0 30px #ff8c00;
+        }
+      }
+
+      .typing {
+        margin-top: 1rem;
+        font-size: 1.2rem;
+        max-width: 600px;
+        white-space: pre-line;
+        border-right: 3px solid #fff;
+        overflow: hidden;
+        animation: blink 0.8s step-end infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      .rakhi {
+        margin: 2rem 0;
+        width: 180px;
+        animation: rotate 20s linear infinite;
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .btn-group {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      button {
+        padding: 0.7rem 1.4rem;
+        border: none;
+        background: #ff8c00;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background: #e67300;
+      }
+
+      .petals {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+
+      .petals span {
+        position: absolute;
+        display: block;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        animation: fall 10s linear infinite;
+        bottom: 100%;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .petals span:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .petals span:nth-child(2) {
+        left: 30%;
+        animation-delay: 2s;
+        animation-duration: 12s;
+      }
+      .petals span:nth-child(3) {
+        left: 50%;
+        animation-delay: 4s;
+        animation-duration: 10s;
+      }
+      .petals span:nth-child(4) {
+        left: 70%;
+        animation-delay: 1s;
+        animation-duration: 11s;
+      }
+      .petals span:nth-child(5) {
+        left: 90%;
+        animation-delay: 3s;
+        animation-duration: 9s;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+        flex-direction: column;
+      }
+
+      .modal img {
+        max-width: 90vw;
+        max-height: 80vh;
+        border-radius: 12px;
+        box-shadow: 0 0 20px #fff;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 2rem;
+        color: white;
+        cursor: pointer;
+      }
+
+      .nav-arrows {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 600px;
+        margin-top: 1rem;
+      }
+
+      .arrow {
+        font-size: 2rem;
+        cursor: pointer;
+        color: white;
+        user-select: none;
+      }
+
+      audio {
+        display: none;
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+        .typing {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body onclick="enableMusicOnce()">
+    <div class="petals">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="container">
+      <h1>Happy Raksha Bandhan, Sister 💖</h1>
+      <div class="typing" id="typedText"></div>
+      <img
+        class="rakhi"
+        src="https://png.pngtree.com/png-vector/20220807/ourmid/pngtree-raksha-bandhan-png-rakhi-i-traditional-png-image_6102510.png"
+        alt="Rakhi"
+      />
+
+      <div class="btn-group">
+        <button onclick="showGallery()">📸 View Memories</button>
+        <button onclick="downloadCard()">📄 Download Card</button>
+      </div>
+    </div>
+
+    <audio id="bgMusic" loop autoplay muted>
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="modal" id="galleryModal">
+      <span class="close-btn" onclick="hideGallery()">×</span>
+      <img id="galleryImage" src="" alt="Memory" />
+      <div class="nav-arrows">
+        <span class="arrow" onclick="prevImage()">⬅️</span>
+        <span class="arrow" onclick="nextImage()">➡️</span>
+      </div>
+    </div>
+
+    <script>
+      let musicEnabled = false;
+      function enableMusicOnce() {
+        if (!musicEnabled) {
+          document.getElementById("bgMusic").muted = false;
+          document.getElementById("bgMusic").play();
+          musicEnabled = true;
+        }
+      }
+
+      const message = `To the most amazing sister in the world,
+You’ve always tied our bond with love and care.
+This Raksha Bandhan, I promise to always stand by you.
+
+With infinite love,
+Your Brother 🌟`;
+      let i = 0;
+      function typeWriter() {
+        if (i < message.length) {
+          document.getElementById("typedText").innerHTML += message.charAt(i);
+          i++;
+          setTimeout(typeWriter, 50);
+        }
+      }
+      window.onload = typeWriter;
+
+      const images = ["img1.jpeg", "img2.jpeg"];
+      let current = 0;
+
+      function showGallery() {
+        document.getElementById("galleryModal").classList.add("active");
+        document.getElementById("galleryImage").src = images[current];
+      }
+
+      function hideGallery() {
+        document.getElementById("galleryModal").classList.remove("active");
+      }
+
+      function nextImage() {
+        current = (current + 1) % images.length;
+        document.getElementById("galleryImage").src = images[current];
+      }
+
+      function prevImage() {
+        current = (current - 1 + images.length) % images.length;
+        document.getElementById("galleryImage").src = images[current];
+      }
+
+      async function downloadCard() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: "portrait",
+          unit: "px",
+          format: "a4",
+        });
+
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+
+        // Function to load image and return Data URL
+        const loadImageAsDataURL = (url) => {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              canvas.width = img.width;
+              canvas.height = img.height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0);
+              resolve(canvas.toDataURL("image/png"));
+            };
+            img.onerror = reject;
+            img.src = url;
+          });
+        };
+
+        const addWatermarkWithOpacity = async () => {
+          const watermark = new Image();
+          watermark.src = "rakhi.png"; // Light Rakhi watermark image
+          await new Promise((resolve) => (watermark.onload = resolve));
+
+          const canvas = document.createElement("canvas");
+          canvas.width = 300;
+          canvas.height = 300;
+          const ctx = canvas.getContext("2d");
+          ctx.globalAlpha = 0.15; // Reduced opacity
+          ctx.drawImage(watermark, 0, 0, 300, 300);
+          return canvas.toDataURL("image/png");
+        };
+
+        const userImage = await loadImageAsDataURL("img1.jpeg"); 
+        const floralBorder = await loadImageAsDataURL("floral_border.png");
+        const rakhiWatermark = await addWatermarkWithOpacity();
+
+        doc.addImage(
+          rakhiWatermark,
+          "PNG",
+          pageWidth / 2 - 150,
+          pageHeight / 2 - 150,
+          300,
+          300
+        );
+
+        doc.addImage(floralBorder, "PNG", 0, 0, pageWidth, pageHeight);
+
+        doc.addImage(userImage, "JPEG", pageWidth / 2 - 60, 30, 120, 120);
+
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(0, 0, 0);
+        doc.setFontSize(22);
+        doc.text("Happy Raksha Bandhan, Sister", 40, 180);
+
+        doc.setFont("times", "bold");
+        doc.setFontSize(16);
+        doc.setTextColor(50, 50, 50);
+
+        const message = `
+To my dearest sister,
+
+Your love has always been my shield,
+Your smile, my comfort,
+Your presence, a blessing beyond words.
+
+This Raksha Bandhan, I just want you to know—
+No matter how far we are,
+My heart is always there to protect you,
+To celebrate you,
+To be proud of you.
+
+Thanks for the laughs, the fights, the advice, and the endless love.
+
+With infinite warmth,
+Your Brother 
+  `;
+
+        const lines = doc.splitTextToSize(message, pageWidth - 80);
+        doc.text(lines, 40, 210);
+
+        // Decorative line at bottom
+        doc.setDrawColor(255, 160, 122);
+        doc.setLineWidth(2);
+        doc.line(40, 500, pageWidth - 40, 500);
+
+        // Save the PDF
+        doc.save("Raksha_Bandhan_Card.pdf");
+      }
+    </script>
+  </body>
+</html>
